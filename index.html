@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foggo Photography | Real Estate Photography &amp; Video, Perth</title>
+<meta name="description" content="Blake Foggo — real estate photography and videography based in Perth, south of the river. High-end visuals around Fremantle, Rockingham and Mandurah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+/* ============================================================
+   FOGGO PHOTOGRAPHY — cinematic dark, navy + green
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+:root {
+  --navy:       #15306E;
+  --dark:       #0B0F1C;
+  --dark-2:     #070A12;
+  --green:      #2FD968;
+  --green-deep: #23BD55;
+  --white:      #FAFAFA;
+  --paper:      #EEF0F5;
+  --ink-mid:    #5C6B8A;
+  --f-head:     'Poppins', sans-serif;
+  --f-body:     'Mulish', sans-serif;
+  --pad:        clamp(24px, 5.5vw, 80px);
+  --maxw:       1300px;
+  --ease:       cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background: var(--dark-2);
+  font-family: var(--f-body);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--green); color: var(--dark); }
+
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); width: 100%; }
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--f-head); font-weight: 600; font-size: 14px;
+  padding: 13px 27px; border-radius: 100px; border: none; cursor: pointer;
+  transition: background 200ms var(--ease), color 200ms var(--ease), transform 150ms;
+  text-decoration: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn-green { background: var(--green); color: var(--dark); }
+.btn-green:hover { background: var(--green-deep); }
+.btn-outline-light { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+.btn-outline-light:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.65); }
+.btn .ico { width: 16px; height: 16px; }
+
+/* === SCROLL REVEAL === */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+[data-reveal].visible { opacity: 1; transform: none; }
+[data-reveal][data-delay="1"] { transition-delay: 0.12s; }
+[data-reveal][data-delay="2"] { transition-delay: 0.24s; }
+[data-reveal][data-delay="3"] { transition-delay: 0.36s; }
+[data-reveal][data-delay="4"] { transition-delay: 0.48s; }
+[data-reveal][data-delay="5"] { transition-delay: 0.60s; }
+[data-reveal][data-delay="6"] { transition-delay: 0.72s; }
+
+/* === HERO ENTRANCE ANIMATION === */
+@keyframes heroSlideUp {
+  from { opacity: 0; transform: translateY(52px); }
+  to   { opacity: 1; transform: none; }
+}
+.ha-1 { animation: heroSlideUp 1s var(--ease) 0.05s both; }
+.ha-2 { animation: heroSlideUp 1.1s var(--ease) 0.22s both; }
+.ha-3 { animation: heroSlideUp 1.1s var(--ease) 0.38s both; }
+.ha-4 { animation: heroSlideUp 1s var(--ease) 0.52s both; }
+
+/* === HEADER === */
+#site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 78px; padding: 0 var(--pad);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 380ms var(--ease), box-shadow 380ms;
+}
+#site-header.scrolled {
+  background: rgba(7,10,18,0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.05);
+}
+.logo-wrap {
+  background: #fff; border-radius: 7px; padding: 7px 12px;
+  display: inline-flex; align-items: center;
+  transition: transform 200ms var(--ease);
+}
+.logo-wrap:hover { transform: translateY(-1px); }
+.logo-wrap img { height: 38px; width: auto; display: block; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a {
+  font-family: var(--f-head); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: rgba(255,255,255,0.75); transition: color 200ms;
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.nav-links a.nav-cta {
+  background: var(--green); color: var(--dark);
+  padding: 10px 22px; border-radius: 100px;
+  text-transform: none; letter-spacing: 0;
+}
+.nav-links a.nav-cta:hover { background: var(--green-deep); color: var(--dark); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; color: #fff; }
+.hamburger svg { width: 26px; height: 26px; }
+
+/* === MOBILE MENU === */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 300; background: var(--dark-2);
+  display: flex; flex-direction: column; padding: 24px var(--pad);
+  transform: translateX(100%); transition: transform 380ms var(--ease);
+}
+.mobile-menu.open { transform: none; }
+.mm-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+.mm-close { background: none; border: none; color: #fff; cursor: pointer; padding: 8px; }
+.mm-close svg { width: 28px; height: 28px; }
+.mm-nav { display: flex; flex-direction: column; }
+.mm-nav a {
+  font-family: var(--f-head); font-weight: 700; font-size: 30px;
+  text-transform: uppercase; color: #fff; letter-spacing: 0.01em;
+  padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: color 200ms;
+}
+.mm-nav a:hover { color: var(--green); }
+.mm-nav a svg { width: 20px; height: 20px; color: var(--green); }
+.mm-foot { margin-top: auto; padding-top: 28px; }
+.mm-foot a { display: block; font-family: var(--f-body); font-size: 15px; color: rgba(255,255,255,0.5); margin-bottom: 10px; transition: color 200ms; }
+.mm-foot a:hover { color: var(--green); }
+
+/* === HERO === */
+.hero {
+  position: relative; height: 100vh; min-height: 680px;
+  display: flex; align-items: flex-end;
+  overflow: hidden; background: var(--dark);
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: url('https://static.wixstatic.com/media/f9c976_4175c3c7f39a4336a10b0f0d60a113e7f000.jpg/v1/fill/w_1920,h_1280,al_c,q_90,enc_avif,quality_auto/hero.jpg')
+              center / cover no-repeat;
+  will-change: transform;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11,15,28,0.4) 0%,
+    rgba(11,15,28,0.05) 26%,
+    rgba(11,15,28,0.65) 66%,
+    rgba(11,15,28,0.97) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index: 2; width: 100%;
+  padding: 0 var(--pad) clamp(60px, 8vh, 110px);
+}
+.hero-kicker {
+  display: block; font-family: var(--f-head); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase; color: var(--green);
+  margin-bottom: 20px;
+}
+.hero-h1 {
+  font-family: var(--f-head); font-weight: 800; text-transform: uppercase;
+  line-height: 0.92; letter-spacing: -0.025em; margin-bottom: 28px;
+}
+.hero-h1 .l1 {
+  display: block; color: rgba(255,255,255,0.88);
+  font-size: clamp(38px, 5.8vw, 88px); font-weight: 500;
+}
+.hero-h1 .l2 {
+  display: block; color: #fff;
+  font-size: clamp(58px, 9.5vw, 142px);
+}
+.hero-h1 .l2 .grn { color: var(--green); }
+.hero-sub {
+  font-family: var(--f-body); font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.72; color: rgba(255,255,255,0.68); max-width: 520px;
+  margin-bottom: 36px;
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--f-head); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255,255,255,0.38);
+}
+.scroll-line {
+  width: 1px; height: 36px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  transform-origin: top;
+  animation: scrollDrop 2.4s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%, 20%   { transform: scaleY(0); opacity: 0; }
+  50%        { transform: scaleY(1); opacity: 1; }
+  80%, 100%  { transform: scaleY(1); opacity: 0; }
+}
+
+/* === SECTION LABELS === */
+.sec-label {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--f-head); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255,255,255,0.32); margin-bottom: 18px;
+}
+.sec-label::before {
+  content: ''; display: block; width: 28px; height: 1px;
+  background: rgba(255,255,255,0.32); flex-shrink: 0;
+}
+.sec-label.on-light { color: rgba(11,15,28,0.38); }
+.sec-label.on-light::before { background: rgba(11,15,28,0.38); }
+
+.sec-title {
+  font-family: var(--f-head); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(36px, 4.6vw, 70px); line-height: 0.98; letter-spacing: -0.015em;
+  color: #fff;
+}
+.sec-title.on-light { color: var(--dark); }
+
+/* === ABOUT === */
+.about { display: grid; grid-template-columns: 1fr 1fr; min-height: 700px; }
+.about-img { position: relative; overflow: hidden; min-height: 500px; }
+.about-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+.about:hover .about-img img { transform: scale(1.04); }
+.about-panel {
+  background: var(--dark);
+  padding: clamp(64px, 8vw, 120px) clamp(40px, 6vw, 96px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.about-lead {
+  font-family: var(--f-head); font-weight: 600;
+  font-size: clamp(18px, 2vw, 23px); line-height: 1.45;
+  color: rgba(255,255,255,0.9); margin-bottom: 22px; max-width: 44ch;
+}
+.about-lead strong { color: var(--green); font-weight: 700; }
+.about-panel p {
+  font-family: var(--f-body); font-size: 16px; line-height: 1.78;
+  color: rgba(255,255,255,0.55); margin-bottom: 16px; max-width: 50ch;
+}
+.about-panel .btn { margin-top: 22px; align-self: flex-start; }
+
+/* === IMAGE BAND === */
+.img-band {
+  width: 100%; height: 36vh; min-height: 220px; max-height: 400px;
+  overflow: hidden; position: relative;
+}
+.img-band-inner {
+  position: absolute; inset: 0; top: -12%; height: 124%;
+  will-change: transform;
+}
+.img-band-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+/* === SERVICES === */
+.services {
+  background: var(--dark);
+  padding: clamp(96px, 9vw, 156px) 0;
+}
+.services-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 40px; margin-bottom: clamp(44px, 5vw, 72px); flex-wrap: wrap;
+}
+.services-intro {
+  font-family: var(--f-body); font-size: 17px; line-height: 1.72;
+  color: rgba(255,255,255,0.52); max-width: 460px;
+}
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.svc-tile { cursor: default; }
+.svc-img-wrap {
+  aspect-ratio: 3/2; overflow: hidden; border-radius: 4px;
+}
+.svc-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 650ms var(--ease);
+}
+.svc-tile:hover .svc-img-wrap img { transform: scale(1.06); }
+.svc-body { padding: 18px 0 4px; }
+.svc-cat {
+  font-family: var(--f-head); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-deep);
+}
+.svc-name {
+  font-family: var(--f-head); font-weight: 700;
+  font-size: clamp(16px, 1.5vw, 20px); color: #fff; margin: 8px 0 8px;
+}
+.svc-desc {
+  font-family: var(--f-body); font-size: 14px; line-height: 1.65;
+  color: rgba(255,255,255,0.46);
+}
+
+/* === PORTFOLIO === */
+.portfolio {
+  background: var(--paper);
+  padding: clamp(96px, 9vw, 156px) 0;
+}
+.portfolio-head { margin-bottom: 36px; }
+
+.tabs { display: flex; gap: 8px; margin: 26px 0 40px; flex-wrap: wrap; }
+.tab {
+  font-family: var(--f-head); font-size: 13px; font-weight: 600; cursor: pointer;
+  padding: 9px 20px; border-radius: 100px; border: 2px solid rgba(11,15,28,0.16);
+  background: transparent; color: rgba(11,15,28,0.55);
+  transition: all 200ms var(--ease);
+}
+.tab:hover { border-color: var(--dark); color: var(--dark); }
+.tab.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+.pf-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; grid-auto-flow: dense; }
+.pf-item { position: relative; overflow: hidden; border-radius: 4px; cursor: pointer; grid-column: span 4; aspect-ratio: 3/2; background: #d6d9e2; }
+.pf-item.wide { grid-column: span 8; aspect-ratio: 16/9; }
+.pf-item.tall { grid-column: span 4; aspect-ratio: 3/4; }
+.pf-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 650ms var(--ease); }
+.pf-item:hover img { transform: scale(1.06); }
+.pf-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 20px; opacity: 0; transition: opacity 250ms var(--ease);
+  background: linear-gradient(180deg, transparent 35%, rgba(11,15,28,0.88) 100%);
+}
+.pf-item:hover .pf-overlay { opacity: 1; }
+.pf-cat { font-family: var(--f-head); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); }
+.pf-title { font-family: var(--f-head); font-weight: 700; font-size: 16px; color: #fff; margin-top: 4px; }
+.pf-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 56px; height: 56px; border-radius: 50%; background: var(--green);
+  display: none; align-items: center; justify-content: center; color: var(--dark);
+  transition: transform 200ms var(--ease); box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+}
+.pf-item.is-video .pf-play { display: flex; }
+.pf-item.is-video:hover .pf-play { transform: translate(-50%,-50%) scale(1.1); }
+.pf-play svg { width: 22px; height: 22px; margin-left: 3px; }
+
+/* === PRICING STRIP === */
+.pricing-strip {
+  background: var(--dark);
+  padding: clamp(72px, 7.5vw, 120px) 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.pricing-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad);
+  display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;
+}
+.pricing-text h2 {
+  font-family: var(--f-head); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(28px, 3.5vw, 52px); line-height: 1.05; color: #fff; margin-bottom: 14px;
+}
+.pricing-text p {
+  font-family: var(--f-body); font-size: 16px; line-height: 1.72;
+  color: rgba(255,255,255,0.52); max-width: 52ch;
+}
+.pricing-actions { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+
+/* === BOOKINGS === */
+.bookings {
+  background: var(--navy);
+  padding: clamp(96px, 9vw, 156px) 0;
+}
+.bookings-head { text-align: center; margin-bottom: 44px; }
+.bookings-head .sec-label { justify-content: center; }
+.bookings-head .sec-label::before { display: none; }
+.bookings-head p {
+  font-family: var(--f-body); font-size: 17px; color: rgba(255,255,255,0.6);
+  margin-top: 18px;
+}
+.contact-row {
+  display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px;
+}
+.ci-item { display: flex; align-items: center; gap: 12px; }
+.ci-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: rgba(255,255,255,0.1); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+}
+.ci-icon svg { width: 18px; height: 18px; color: var(--green); }
+.ci-label { font-family: var(--f-head); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+.ci-val { font-family: var(--f-head); font-weight: 700; font-size: 15px; color: #fff; margin-top: 2px; }
+.ci-val a:hover { color: var(--green); }
+
+.book-form {
+  max-width: 920px; margin: 0 auto;
+  background: rgba(255,255,255,0.06); border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1); padding: 40px 44px;
+}
+.fg { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-family: var(--f-head); font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.78); }
+.field label .req { color: var(--green); margin-left: 2px; }
+.field input, .field select, .field textarea {
+  font-family: var(--f-body); font-size: 15px; color: var(--dark);
+  background: rgba(255,255,255,0.92); border: 2px solid transparent; border-radius: 7px;
+  padding: 12px 15px; outline: none; width: 100%;
+  transition: border-color 180ms, background 180ms;
+}
+.field input::placeholder, .field textarea::placeholder { color: rgba(11,15,28,0.42); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); background: #fff; }
+.field textarea { resize: vertical; min-height: 96px; }
+.field select {
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230B0F1C' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px;
+  background-color: rgba(255,255,255,0.92);
+}
+.form-footer { display: flex; flex-direction: column; align-items: center; margin-top: 32px; gap: 14px; }
+.form-note { font-family: var(--f-body); font-size: 13px; color: rgba(255,255,255,0.4); }
+.sent { display: none; flex-direction: column; align-items: center; text-align: center; padding: 64px 24px; }
+.sent.show { display: flex; }
+.sent-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
+.sent-icon svg { width: 32px; height: 32px; color: var(--dark); }
+.sent h3 { font-family: var(--f-head); font-weight: 700; font-size: 24px; color: #fff; margin-bottom: 10px; }
+.sent p { font-family: var(--f-body); font-size: 16px; color: rgba(255,255,255,0.65); }
+
+/* === FOOTER === */
+footer {
+  background: var(--dark-2);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 64px 0 32px;
+}
+.foot-top {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad);
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px;
+  padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.foot-brand p {
+  font-family: var(--f-body); font-size: 14px; line-height: 1.68;
+  color: rgba(255,255,255,0.4); max-width: 30ch; margin-top: 18px;
+}
+.foot-social { display: flex; gap: 9px; margin-top: 20px; }
+.foot-social a {
+  width: 38px; height: 38px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.11);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.65); transition: all 200ms var(--ease);
+}
+.foot-social a:hover { background: var(--green); color: var(--dark); border-color: var(--green); }
+.foot-social a svg { width: 16px; height: 16px; }
+.foot-col h5 {
+  font-family: var(--f-head); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.32); margin-bottom: 16px;
+}
+.foot-col a { display: block; font-family: var(--f-body); font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px; transition: color 200ms; }
+.foot-col a:hover { color: var(--green); }
+.foot-col span { display: block; font-family: var(--f-body); font-size: 14px; color: rgba(255,255,255,0.3); margin-bottom: 10px; }
+.foot-bottom {
+  max-width: var(--maxw); margin: 0 auto; padding: 24px var(--pad) 0;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.foot-bottom span { font-family: var(--f-body); font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .svc-grid { grid-template-columns: repeat(2, 1fr); }
+  .foot-top { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+  .about { grid-template-columns: 1fr; }
+  .about-img { min-height: 360px; max-height: 440px; }
+  .about-panel { padding: 48px var(--pad); }
+  .services-head { flex-direction: column; align-items: flex-start; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .pf-grid { grid-template-columns: repeat(2, 1fr); }
+  .pf-item, .pf-item.wide, .pf-item.tall { grid-column: span 2; aspect-ratio: 3/2; }
+  .pricing-inner { flex-direction: column; gap: 28px; }
+  .book-form { padding: 28px 22px; }
+  .fg { grid-template-columns: 1fr; }
+  .foot-top { grid-template-columns: 1fr; gap: 28px; }
+  .foot-brand { grid-column: 1; }
+}
+@media (max-width: 440px) {
+  .pf-grid { grid-template-columns: 1fr; }
+  .pf-item, .pf-item.wide, .pf-item.tall { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ HEADER ════════ -->
+<header id="site-header">
+  <a href="#home" class="logo-wrap" aria-label="Foggo Photography home">
+    <img src="https://static.wixstatic.com/media/f9c976_f8653ac78e1e413895dec3c782f6a8e3~mv2.png/v1/fill/w_386,h_140,al_c,q_90,enc_avif,quality_auto/logo.png" alt="Foggo Photography">
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#bookings" class="nav-cta">Bookings</a>
+  </nav>
+  <button class="hamburger" id="menuOpen" aria-label="Open menu"><i data-lucide="menu"></i></button>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-top">
+    <a href="#home" class="logo-wrap"><img src="https://static.wixstatic.com/media/f9c976_f8653ac78e1e413895dec3c782f6a8e3~mv2.png/v1/fill/w_386,h_140,al_c,q_90,enc_avif,quality_auto/logo.png" alt="Foggo Photography"></a>
+    <button class="mm-close" id="menuClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+  </div>
+  <nav class="mm-nav">
+    <a href="#portfolio" class="mm-link">Portfolio <i data-lucide="arrow-up-right"></i></a>
+    <a href="#services" class="mm-link">Services <i data-lucide="arrow-up-right"></i></a>
+    <a href="#about" class="mm-link">About <i data-lucide="arrow-up-right"></i></a>
+    <a href="#bookings" class="mm-link">Bookings <i data-lucide="arrow-up-right"></i></a>
+  </nav>
+  <div class="mm-foot">
+    <a href="mailto:info@foggophotography.com.au">info@foggophotography.com.au</a>
+    <a href="tel:0422553151">0422 553 151</a>
+  </div>
+</div>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-kicker ha-1">Perth · South of the River</span>
+    <h1 class="hero-h1">
+      <span class="l1 ha-2">Your partner in</span>
+      <span class="l2 ha-3">Digital <span class="grn">Media.</span></span>
+    </h1>
+    <p class="hero-sub ha-4">High-end real estate photography and videography that cuts through the noise, elevates your brand, and turns listings into social media powerhouses.</p>
+    <div class="hero-ctas ha-4">
+      <a href="#bookings" class="btn btn-green">Request a booking <i data-lucide="arrow-right" class="ico"></i></a>
+      <a href="#portfolio" class="btn btn-outline-light">View portfolio</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT ════════ -->
+<section class="about" id="about">
+  <div class="about-img">
+    <img src="https://static.wixstatic.com/media/f9c976_e66cfe2da9d8497fb44134f7567168e5~mv2.jpg/v1/fill/w_700,h_875,al_c,q_85,enc_avif,quality_auto/blake.jpg" alt="Blake Foggo, real estate photographer and videographer" loading="lazy">
+  </div>
+  <div class="about-panel" data-reveal>
+    <span class="sec-label">01 — About</span>
+    <h2 class="sec-title" style="margin-bottom: 28px;">Meet<br>Blake.</h2>
+    <p class="about-lead">You could hire a Real Estate Photographer. They might even dabble in Videography. But you don't need <strong>average</strong>. You need great.</p>
+    <p>At Foggo Photography, you work directly with me — not some random photographer, and not a big agency that treats you like a headache.</p>
+    <p>You get direct access to the vision and expertise that ensures your listings stand out. Cinematic-quality videography and photography that turns properties into <strong style="color:rgba(255,255,255,0.85);font-weight:600;">social media powerhouses</strong>.</p>
+    <a href="#bookings" class="btn btn-green">Work with me <i data-lucide="arrow-right" class="ico"></i></a>
+  </div>
+</section>
+
+<!-- ════════ IMAGE BAND ════════ -->
+<div class="img-band" aria-hidden="true">
+  <div class="img-band-inner" id="imgBand">
+    <img src="https://static.wixstatic.com/media/f9c976_33e2c1be2c5448b0b61b5688f6192612~mv2.jpg/v1/fill/w_1920,h_800,al_c,q_85,enc_avif,quality_auto/band.jpg" alt="" loading="lazy">
+  </div>
+</div>
+
+<!-- ════════ SERVICES ════════ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-head">
+      <div data-reveal>
+        <span class="sec-label">02 — Services</span>
+        <h2 class="sec-title">Services</h2>
+      </div>
+      <p class="services-intro" data-reveal data-delay="2">From unlimited high-resolution stills to cinematic video and aerial work — every package tailored to what your property needs.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-tile" data-reveal data-delay="1">
+        <div class="svc-img-wrap">
+          <img src="https://static.wixstatic.com/media/f9c976_33e2c1be2c5448b0b61b5688f6192612~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/day.jpg" alt="Day photography" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <span class="svc-cat">Photography</span>
+          <h3 class="svc-name">Day Photography Package</h3>
+          <p class="svc-desc">Lots of pics with lots of pixels. Web-sized and unlimited high-resolution images included.</p>
+        </div>
+      </div>
+      <div class="svc-tile" data-reveal data-delay="2">
+        <div class="svc-img-wrap">
+          <img src="https://static.wixstatic.com/media/f9c976_a55773f6ca46445abcdf8a69587a63ad~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/twilight.jpg" alt="Twilight photography" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <span class="svc-cat">Photography</span>
+          <h3 class="svc-name">Twilight Package</h3>
+          <p class="svc-desc">High-resolution images captured at twilight — exteriors and interiors with maximum drama.</p>
+        </div>
+      </div>
+      <div class="svc-tile" data-reveal data-delay="3">
+        <div class="svc-img-wrap">
+          <img src="https://static.wixstatic.com/media/f9c976_b8cbb4c04cd84273be9e681e7608f9b1~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/video.jpg" alt="Property video" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <span class="svc-cat">Video</span>
+          <h3 class="svc-name">Video Packages</h3>
+          <p class="svc-desc">Cinematic property video captured during the day. Also available at twilight for an additional cost.</p>
+        </div>
+      </div>
+      <div class="svc-tile" data-reveal data-delay="1">
+        <div class="svc-img-wrap">
+          <img src="https://static.wixstatic.com/media/f9c976_1f7cf50fb033448f919fb5bcc2eda71c~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/reel.jpg" alt="Reel video" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <span class="svc-cat">Social</span>
+          <h3 class="svc-name">Reel Video Package</h3>
+          <p class="svc-desc">A 30–45 second social media video that brings your personal brand to life.</p>
+        </div>
+      </div>
+      <div class="svc-tile" data-reveal data-delay="2">
+        <div class="svc-img-wrap">
+          <img src="https://static.wixstatic.com/media/11062b_ed7dbc6d4c3f4ebcbfaa747342d9856b~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/drone.jpg" alt="Drone photography" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <span class="svc-cat">Aerial</span>
+          <h3 class="svc-name">Drone Photos &amp; Video</h3>
+          <p class="svc-desc">Capture your property from the air in a way regular photography simply can't replicate.</p>
+        </div>
+      </div>
+      <div class="svc-tile" data-reveal data-delay="3">
+        <div class="svc-img-wrap">
+          <img src="https://static.wixstatic.com/media/f9c976_9c1888bb296546429b12b78324023c6e~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/staging.jpg" alt="Virtual staging" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <span class="svc-cat">Add-on</span>
+          <h3 class="svc-name">Virtual Staging</h3>
+          <p class="svc-desc">Add furniture to empty rooms with realistic virtual staging that helps buyers picture the space.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PORTFOLIO ════════ -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="portfolio-head" data-reveal>
+      <span class="sec-label on-light">03 — Portfolio</span>
+      <h2 class="sec-title on-light">Portfolio</h2>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="photo">Photography</button>
+      <button class="tab" data-filter="video">Video</button>
+      <button class="tab" data-filter="drone">Drone</button>
+    </div>
+    <div class="pf-grid" id="pfGrid">
+      <div class="pf-item wide is-video" data-cat="video">
+        <img src="https://static.wixstatic.com/media/f9c976_bf904c09f1b64b0bbb17bd7e5e4fe3ad~mv2.jpg/v1/fill/w_900,h_506,al_c,q_85,enc_avif,quality_auto/pf1.jpg" alt="Real estate video" loading="lazy">
+        <div class="pf-play"><i data-lucide="play"></i></div>
+        <div class="pf-overlay"><span class="pf-cat">Video</span><span class="pf-title">Real Estate Walkthrough</span></div>
+      </div>
+      <div class="pf-item tall" data-cat="photo">
+        <img src="https://static.wixstatic.com/media/f9c976_e66cfe2da9d8497fb44134f7567168e5~mv2.jpg/v1/fill/w_500,h_667,al_c,q_85,enc_avif,quality_auto/pf2.jpg" alt="Interior photography" loading="lazy">
+        <div class="pf-overlay"><span class="pf-cat">Photography</span><span class="pf-title">Twilight Exterior</span></div>
+      </div>
+      <div class="pf-item" data-cat="photo">
+        <img src="https://static.wixstatic.com/media/f9c976_b8cbb4c04cd84273be9e681e7608f9b1~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/pf3.jpg" alt="Interior HDR" loading="lazy">
+        <div class="pf-overlay"><span class="pf-cat">Photography</span><span class="pf-title">Living Space</span></div>
+      </div>
+      <div class="pf-item" data-cat="photo">
+        <img src="https://static.wixstatic.com/media/f9c976_e7a656836c4343b6933eb1c848a65c42~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/pf4.jpg" alt="Apartment living" loading="lazy">
+        <div class="pf-overlay"><span class="pf-cat">Photography</span><span class="pf-title">Apartment Living</span></div>
+      </div>
+      <div class="pf-item" data-cat="drone">
+        <img src="https://static.wixstatic.com/media/11062b_ed7dbc6d4c3f4ebcbfaa747342d9856b~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/pf5.jpg" alt="Aerial drone" loading="lazy">
+        <div class="pf-overlay"><span class="pf-cat">Drone</span><span class="pf-title">Aerial Exterior</span></div>
+      </div>
+      <div class="pf-item" data-cat="photo">
+        <img src="https://static.wixstatic.com/media/f9c976_33e2c1be2c5448b0b61b5688f6192612~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/pf6.jpg" alt="Day photography" loading="lazy">
+        <div class="pf-overlay"><span class="pf-cat">Photography</span><span class="pf-title">Open Plan Kitchen</span></div>
+      </div>
+      <div class="pf-item is-video" data-cat="video">
+        <img src="https://static.wixstatic.com/media/f9c976_1f7cf50fb033448f919fb5bcc2eda71c~mv2.jpg/v1/fill/w_640,h_427,al_c,q_85,enc_avif,quality_auto/pf7.jpg" alt="Reel video" loading="lazy">
+        <div class="pf-play"><i data-lucide="play"></i></div>
+        <div class="pf-overlay"><span class="pf-cat">Video</span><span class="pf-title">Social Reel</span></div>
+      </div>
+      <div class="pf-item wide" data-cat="drone">
+        <img src="https://static.wixstatic.com/media/f9c976_a55773f6ca46445abcdf8a69587a63ad~mv2.jpg/v1/fill/w_900,h_506,al_c,q_85,enc_avif,quality_auto/pf8.jpg" alt="Twilight aerial" loading="lazy">
+        <div class="pf-overlay"><span class="pf-cat">Drone</span><span class="pf-title">Twilight Aerial</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PRICING STRIP ════════ -->
+<section class="pricing-strip" id="pricing">
+  <div class="pricing-inner" data-reveal>
+    <div class="pricing-text">
+      <h2>Every listing<br>is different.</h2>
+      <p>Pricing is tailored to the job. Download the full price guide — every package, add-on and bulk rate in one PDF — or reach out directly for a quote.</p>
+    </div>
+    <div class="pricing-actions">
+      <a href="#" class="btn btn-green" download>Price guide PDF <i data-lucide="download" class="ico"></i></a>
+      <a href="#bookings" class="btn btn-outline-light">Request a quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BOOKINGS ════════ -->
+<section class="bookings" id="bookings">
+  <div class="container">
+    <div class="bookings-head" data-reveal>
+      <span class="sec-label">04 — Contact</span>
+      <h2 class="sec-title">Get in touch.</h2>
+      <p>Request a booking below, or reach out directly.</p>
+    </div>
+    <div class="contact-row" data-reveal data-delay="1">
+      <div class="ci-item">
+        <div class="ci-icon"><i data-lucide="mail"></i></div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-val"><a href="mailto:info@foggophotography.com.au">info@foggophotography.com.au</a></div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon"><i data-lucide="phone"></i></div>
+        <div>
+          <div class="ci-label">Mobile</div>
+          <div class="ci-val"><a href="tel:0422553151">0422 553 151</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="book-form" data-reveal data-delay="2">
+      <form id="bookingForm">
+        <div class="fg">
+          <div class="field"><label>Name <span class="req">*</span></label><input type="text" name="name" required></div>
+          <div class="field"><label>Company Name <span class="req">*</span></label><input type="text" name="company" required></div>
+          <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="email" required></div>
+          <div class="field"><label>Phone Number <span class="req">*</span></label><input type="tel" name="phone" placeholder="Type your number" required></div>
+          <div class="field">
+            <label>Photography Package <span class="req">*</span></label>
+            <select name="photoPackage" required>
+              <option value="">Choose an Option</option>
+              <option>Day Photography Package</option>
+              <option>Twilight Package</option>
+              <option>Virtual Staging</option>
+              <option>Not Required</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Video Package</label>
+            <select name="videoPackage">
+              <option>Not Required</option>
+              <option>Cinematic Property Video</option>
+              <option>Reel Video Package</option>
+              <option>Twilight Video</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Aerials Package</label>
+            <select name="aerialsPackage">
+              <option>Not Required</option>
+              <option>Drone Photos</option>
+              <option>Drone Video</option>
+              <option>Drone Photos &amp; Video</option>
+            </select>
+          </div>
+          <div class="field"><label>Property Address <span class="req">*</span></label><input type="text" name="address" placeholder="Street, suburb" required></div>
+          <div class="field"><label>Preferred Date <span class="req">*</span></label><input type="date" name="date" required></div>
+          <div class="field">
+            <label>Preferred Time</label>
+            <select name="time">
+              <option value="">Select a time</option>
+              <option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option>
+              <option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option>
+              <option>12:00 PM</option><option>12:30 PM</option><option>01:00 PM</option>
+              <option>01:30 PM</option><option>02:00 PM</option><option>02:30 PM</option>
+              <option>03:00 PM</option><option>03:30 PM</option><option>04:00 PM</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Access <span class="req">*</span></label>
+            <textarea name="access" placeholder="Who is meeting the photographer? (e.g. Agent, Owner, Tenant, Lockbox) Enter their contact details. If the property is just land or externals and no one needs to meet, please write this." required></textarea>
+          </div>
+          <div class="field full">
+            <label>Special Instructions</label>
+            <textarea name="instructions" placeholder="Anything else to add?"></textarea>
+          </div>
+        </div>
+        <div class="form-footer">
+          <button type="submit" class="btn btn-green">Request your booking <i data-lucide="arrow-right" class="ico"></i></button>
+          <p class="form-note">I'll respond within one business day to confirm.</p>
+        </div>
+      </form>
+      <div class="sent" id="sentState">
+        <div class="sent-icon"><i data-lucide="check"></i></div>
+        <h3>Booking request received!</h3>
+        <p>We'll be in touch shortly to confirm the details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a href="#home" class="logo-wrap"><img src="https://static.wixstatic.com/media/f9c976_f8653ac78e1e413895dec3c782f6a8e3~mv2.png/v1/fill/w_386,h_140,al_c,q_90,enc_avif,quality_auto/logo.png" alt="Foggo Photography"></a>
+      <p>Real estate photography and videography based in Perth, south of the river. High-quality visuals around Fremantle, Rockingham and Mandurah.</p>
+      <div class="foot-social">
+        <a href="https://www.instagram.com/foggophotography/" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        <a href="https://www.youtube.com/@FoggoPhotography" target="_blank" rel="noopener" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+        <a href="https://www.tiktok.com/@fogtography" target="_blank" rel="noopener" aria-label="TikTok"><i data-lucide="music"></i></a>
+        <a href="https://www.facebook.com/FoggoPhotographyandVideo" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>Explore</h5>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#bookings">Bookings</a>
+    </div>
+    <div class="foot-col">
+      <h5>Services</h5>
+      <a href="#services">Photography</a>
+      <a href="#services">Video</a>
+      <a href="#services">Drone &amp; aerial</a>
+      <a href="#services">Virtual staging</a>
+    </div>
+    <div class="foot-col">
+      <h5>Contact</h5>
+      <a href="mailto:info@foggophotography.com.au">info@foggophotography.com.au</a>
+      <a href="tel:0422553151">0422 553 151</a>
+      <span>Perth, Western Australia</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span id="year"></span> Foggo Photography. All rights reserved.</span>
+    <span>Your partner in digital media.</span>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  // Sticky header
+  const hdr = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    hdr.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Mobile menu
+  const mm = document.getElementById('mobileMenu');
+  document.getElementById('menuOpen').addEventListener('click', () => { mm.classList.add('open'); document.body.style.overflow = 'hidden'; });
+  document.getElementById('menuClose').addEventListener('click', () => { mm.classList.remove('open'); document.body.style.overflow = ''; });
+  mm.querySelectorAll('.mm-link').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); document.body.style.overflow = ''; }));
+
+  // Scroll reveals
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  // Hero parallax
+  const heroBg = document.getElementById('heroBg');
+  const heroEl = document.querySelector('.hero');
+  const imgBand = document.getElementById('imgBand');
+  const imgBandWrap = imgBand ? imgBand.closest('.img-band') : null;
+
+  function onScroll() {
+    const y = window.scrollY;
+    if (heroBg && y < heroEl.offsetHeight) {
+      heroBg.style.transform = 'translateY(' + (y * 0.38) + 'px)';
+    }
+    if (imgBand && imgBandWrap) {
+      const r = imgBandWrap.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        const progress = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+        imgBand.style.transform = 'translateY(' + (progress * -42) + 'px)';
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Portfolio filter
+  const tabsEl = document.getElementById('tabs');
+  const pfItems = [...document.querySelectorAll('#pfGrid .pf-item')];
+  tabsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    tabsEl.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    pfItems.forEach(it => { it.style.display = (f === 'all' || it.dataset.cat === f) ? '' : 'none'; });
+  });
+
+  // Nav active on scroll
+  const navLinks = [...document.querySelectorAll('.nav-links a:not(.nav-cta)')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 140;
+    let cur = sections[0];
+    sections.forEach(s => { if (s.offsetTop <= y) cur = s; });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + (cur ? cur.id : '')));
+  }, { passive: true });
+
+  // Booking form
+  document.getElementById('bookingForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('bookingForm').style.display = 'none';
+    const s = document.getElementById('sentState');
+    s.classList.add('show');
+    lucide.createIcons();
+  });
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
